@@ -8,7 +8,7 @@ function frame(n) {
   n=wrap(n);
   if (!cache.has(n)) {
     const im=new Image();
-    im.src='media/orbit/'+String(n).padStart(3,'0')+'.webp';
+    im.src='media/orbit/'+String(n).padStart(3,'0')+'.webp?v=d20';
     cache.set(n,im);
   }
   return cache.get(n);
@@ -23,7 +23,7 @@ function show(n) {
     scene.setAttribute('aria-valuenow',angle);
     const degrees=Math.round(angle*360/count);
     scene.setAttribute('aria-valuetext',degrees+' degrees from starting view');
-    $('readout').textContent=(degrees||360)+'°';
+    $('readout').textContent=degrees+'°';
   };
   if(im.complete&&im.naturalWidth)paint();else im.onload=paint;
   for(const step of [1,-1,2,-2])frame(angle+step);
@@ -74,12 +74,13 @@ show(0);
 const groups={
   Body:[['three','Front three-quarter'],['openAll','All four doors open'],['lamp','Headlamp and indicator'],['hub','Six-lug alloy wheel'],['gate-rear-down','Lowered tailgate'],['front','Front elevation'],['rear','Rear elevation'],['left','Driver side'],['right','Passenger side'],['cargo','Looking into the bed']],
   Cabin:[['driver','Behind the wheel'],['rear-left','Rear door opening'],['stack','Climate controls and cassette deck'],['master','Window switches'],['bench','Gray cloth bench'],['rider','From the passenger seat'],['glassMark','Tempered side glass'],['armPull','Driver’s door trim']],
+  Details:[['gaugePair','Speedometer, fuel scale and LCD'],['airSlant','Passenger airbag marking'],['preset','Radio presets and cassette slot'],['postBase','Wiper pivot and cowl'],['badgeEdge','Raised SR5 badge'],['rearShackle','Spring shackle and exhaust hanger']],
   Chassis:[['brake','Front disc and upper control arm'],['springline','Rear leaf spring and damper'],['underall','Frame, drivetrain and spare']]
 };
-const picks=['openAll','driver','lamp','hub','gate-rear-down','bench','brake','springline'];
+const picks=['openAll','driver','lamp','gaugePair','gate-rear-down','bench','brake','springline'];
 const all=Object.values(groups).flat();
 let list=[], current=0;
-const src=k=>'media/d19/'+k+'.webp';
+const src=k=>'media/d20/'+k+'.webp';
 const zoom=$('zoom');
 function select(delta){
   current=(current+list.length+delta)%list.length;
@@ -94,7 +95,8 @@ function render(tag){
   $('grid').replaceChildren();
   list.forEach(([k,name],i)=>{
     const fig=document.createElement('figure');
-    if(i<2||list.length===10&&i<4||list.length===3&&i===2)fig.className='wide';
+    if(i<2||list.length===10&&i<4||list.length===3&&i===2||list.length===6)fig.className='wide';
+    if(['front','rear','left','right'].includes(k))fig.classList.add('elevation');
     if(list.length===3&&i===2)fig.style.gridColumn='1 / -1';
     fig.innerHTML='<button aria-label="Enlarge '+name+'"><img loading="lazy" alt="'+name+'" src="'+src(k)+'"></button><figcaption><em>'+String(i+1).padStart(2,'0')+'</em>'+name+'</figcaption>';
     fig.querySelector('button').onclick=()=>{current=i;select(0);zoom.showModal()};
@@ -111,6 +113,10 @@ $('ahead').onclick=()=>select(1);
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
 zoom.onkeydown=e=>{if(e.key==='ArrowLeft')select(-1);if(e.key==='ArrowRight')select(1)};
 const vid=document.querySelector('video'), chapters=[...document.querySelectorAll('[data-t]')];
+document.querySelector('.go').addEventListener('click',()=>{
+  if(vid.ended)vid.currentTime=0;
+  vid.play().catch(()=>vid.focus());
+});
 chapters.forEach(b=>b.onclick=()=>{
   vid.currentTime=Number(b.dataset.t);
   vid.play().catch(()=>vid.focus());

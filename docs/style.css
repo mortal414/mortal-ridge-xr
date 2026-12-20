@@ -25,7 +25,7 @@ h1{font-size:clamp(58px,7.25vw,126px);letter-spacing:-.078em;line-height:.98;mar
 .go small{color:#c0c4c3}.go:hover{background:#a63719;color:white}.go span{font-size:12px}
 .turn{position:relative;width:79%;margin:0 -6% 0 auto}
 #scene{touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-5px}
-#scene:active{cursor:grabbing}#truck{-webkit-user-drag:none;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 93%,transparent)}
+#scene:active{cursor:grabbing}#truck{-webkit-user-drag:none;mask-image:linear-gradient(90deg,transparent,#000 4.5%,#000 95.5%,transparent)}
 .tool{position:absolute;left:50%;bottom:3.3%;transform:translateX(-50%);gap:4px;white-space:nowrap}
 .tool button,.legend button,#close{font-size:21px;width:42px;height:42px;border:1px solid #20242338;border-radius:50%;display:grid;place-items:center}
 .tool button:hover{background:var(--dark);color:white}
@@ -88,3 +88,8 @@ body:has(dialog[open]){overflow:hidden}
 #grid img[src*="underall"]{aspect-ratio:auto}
 @media(max-width:440px){.hint{letter-spacing:0}.tool{gap:3px}}
 @media(max-width:340px){.hint span{display:none}.go{font-size:12px;padding:10px;gap:4px}nav{gap:10px}}
+
+#grid .elevation img{object-fit:contain;background:#aaacad}
+@media(min-width:901px){#grid .elevation img{aspect-ratio:1.55}}
+@media(max-width:490px){#tags{gap:6px 4px}#tags button{padding:9px 10px;font-size:12px}}
+@media(max-width:380px){#tags button{padding:9px 8px}.go{padding:10px;font-size:12px}}
