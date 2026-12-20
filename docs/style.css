@@ -49,8 +49,8 @@ figure button:hover img{transform:scale(1.03)}
 figure.wide img{aspect-ratio:1.72}
 figcaption{margin-top:12px;font-weight:600;letter-spacing:-.02em;font-size:15px}
 figcaption em{margin-right:11px;color:#656a65;font-size:11px}
-#film{color:var(--paper);background:var(--dark)}
-#film a{font-size:14px}#film a:hover{color:#ff9874}
+:is(#film,#comparison){color:var(--paper);background:var(--dark)}
+:is(#film,#comparison) a{font-size:14px}:is(#film,#comparison) a:hover{color:#ff9874}
 .cinema{display:grid;grid-template-columns:3fr 1fr;align-items:center;gap:4vw}
 video{aspect-ratio:16/9;background:#111}
 .chapters .eyebrow{color:#b7bdb7;margin-bottom:14px}
@@ -93,3 +93,5 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:901px){#grid .elevation img{aspect-ratio:1.55}}
 @media(max-width:490px){#tags{gap:6px 4px}#tags button{padding:9px 10px;font-size:12px}}
 @media(max-width:380px){#tags button{padding:9px 8px}.go{padding:10px;font-size:12px}}
+#comparison video{aspect-ratio:16/10}
+#film .group{border-top:1px solid #ffffff32}

@@ -8,7 +8,7 @@ function frame(n) {
   n=wrap(n);
   if (!cache.has(n)) {
     const im=new Image();
-    im.src='media/orbit/'+String(n).padStart(3,'0')+'.webp?v=d20';
+    im.src='media/orbit/'+String(n).padStart(3,'0')+'.webp?v=d21';
     cache.set(n,im);
   }
   return cache.get(n);
@@ -74,13 +74,13 @@ show(0);
 const groups={
   Body:[['three','Front three-quarter'],['openAll','All four doors open'],['lamp','Headlamp and indicator'],['hub','Six-lug alloy wheel'],['gate-rear-down','Lowered tailgate'],['front','Front elevation'],['rear','Rear elevation'],['left','Driver side'],['right','Passenger side'],['cargo','Looking into the bed']],
   Cabin:[['driver','Behind the wheel'],['rear-left','Rear door opening'],['stack','Climate controls and cassette deck'],['master','Window switches'],['bench','Gray cloth bench'],['rider','From the passenger seat'],['glassMark','Tempered side glass'],['armPull','Driver’s door trim']],
-  Details:[['gaugePair','Speedometer, fuel scale and LCD'],['airSlant','Passenger airbag marking'],['preset','Radio presets and cassette slot'],['postBase','Wiper pivot and cowl'],['badgeEdge','Raised SR5 badge'],['rearShackle','Spring shackle and exhaust hanger']],
+  Details:[['visorRight', 'Passenger visor and warning label'], ['steerHub', 'Steering pad and emblem'], ['rearVision', 'Rearview mirror'], ['cupDeck21', 'Lined cupholders'], ['tiePost', 'Cargo hook'], ['caliperSpring', 'Pad spring and pins'], ['treadGroove', 'Tread blocks and sipes'], ['fillerSide', 'Recessed fuel door pull']],
   Chassis:[['brake','Front disc and upper control arm'],['springline','Rear leaf spring and damper'],['underall','Frame, drivetrain and spare']]
 };
-const picks=['openAll','driver','lamp','gaugePair','gate-rear-down','bench','brake','springline'];
+const picks=['openAll','driver','lamp','steerHub','gate-rear-down','bench','brake','springline'];
 const all=Object.values(groups).flat();
 let list=[], current=0;
-const src=k=>'media/d20/'+k+'.webp';
+const src=k=>'media/d21/'+k+'.webp';
 const zoom=$('zoom');
 function select(delta){
   current=(current+list.length+delta)%list.length;
@@ -112,7 +112,10 @@ $('back').onclick=()=>select(-1);
 $('ahead').onclick=()=>select(1);
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
 zoom.onkeydown=e=>{if(e.key==='ArrowLeft')select(-1);if(e.key==='ArrowRight')select(1)};
-const vid=document.querySelector('video'), chapters=[...document.querySelectorAll('[data-t]')];
+for(const section of document.querySelectorAll('.cinema')){
+const vid=section.querySelector('video'), chapters=[...section.querySelectorAll('[data-t]')];
+vid.onplay=()=>{for(const other of document.querySelectorAll('video'))if(other!==vid)other.pause()};
+if(section.closest('#comparison'))
 document.querySelector('.go').addEventListener('click',()=>{
   if(vid.ended)vid.currentTime=0;
   vid.play().catch(()=>vid.focus());
@@ -127,3 +130,4 @@ vid.ontimeupdate=()=>{
     b.setAttribute('aria-current',Number(b.dataset.t)<=vid.currentTime&&(!chapters[i+1]||Number(chapters[i+1].dataset.t)>vid.currentTime));
   }
 };
+}
