@@ -4,4 +4,4 @@
 
 [**Watch the studio tour**](https://mortal414.github.io/tacoma-blender-showcase/)
 
-This Blender model is a work in progress. The film explores the 3.4 L V6, chassis and cabin, with close-ups of the moving parts.
+This Blender model is a work in progress. Lift the hood, take the driver’s seat and explore the Double Cab, short bed and chassis in a 71-second tour.
