@@ -4,11 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#141515">
-<title>2001 Toyota Tacoma · Studio tour</title>
-<meta name="description" content="A tour of a 2001 Toyota Tacoma SR5 Double Cab 4×4 modeled in Blender, from the engine bay to the sliding rear window.">
-<meta property="og:title" content="2001 Toyota Tacoma · Studio tour">
-<meta property="og:image" content="https://mortal414.github.io/tacoma-blender-showcase/media/poster.jpg">
-<meta property="og:image:alt" content="A silver 2001 Toyota Tacoma rendered in Blender">
+<title>Mortal Ridge XR · Blender studio tour</title>
+<meta name="description" content="An independent Blender study modeled from references of a 2001 Toyota Tacoma, with fictional Mortal Ridge XR badging. Not affiliated with or endorsed by Toyota.">
+<link rel="canonical" href="https://mortal414.github.io/tacoma-blender-showcase/">
+<meta property="og:title" content="Mortal Ridge XR · Blender studio tour">
+<meta property="og:description" content="An independent Blender study modeled from references of a 2001 Toyota Tacoma, with fictional Mortal Ridge XR badging. Not affiliated with or endorsed by Toyota.">
+<meta property="og:url" content="https://mortal414.github.io/tacoma-blender-showcase/">
+<meta property="og:image" content="https://mortal414.github.io/tacoma-blender-showcase/media/poster.jpg?v=m01-bef0c1a9">
+<meta property="og:image:alt" content="Silver Mortal Ridge XR pickup with a chrome grille emblem and XR bedside graphics, seen from the front left">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="810">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mortal Ridge XR · Blender studio tour">
+<meta name="twitter:description" content="An independent Blender study modeled from references of a 2001 Toyota Tacoma, with fictional Mortal Ridge XR badging. Not affiliated with or endorsed by Toyota.">
+<meta name="twitter:image" content="https://mortal414.github.io/tacoma-blender-showcase/media/poster.jpg?v=m01-bef0c1a9">
+<meta name="twitter:image:alt" content="Silver Mortal Ridge XR pickup with a chrome grille emblem and XR bedside graphics, seen from the front left">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <style>
@@ -22,7 +33,11 @@ header{align-items:flex-end;margin-bottom:clamp(1.2rem,3svh,2rem)}
 h1,h2,p{margin:0}
 h1{font-size:clamp(1.75rem,3.6vw,3.5rem);line-height:1.08;letter-spacing:-.045em;font-weight:600}
 .details{font-size:clamp(.88rem,1.25vw,1.05rem);color:var(--muted);gap:.75em;margin-top:.55em}
-.details:before{content:"";width:1.85em;height:3px;background:var(--accent)}
+.details{max-width:74ch;align-items:flex-start}
+.details:before{content:"";flex:0 0 1.85em;height:3px;margin-top:.65em;background:var(--accent)}
+.note{display:block}
+#version{flex-shrink:0}
+.links{display:flex;gap:1.3em;flex-wrap:wrap}
 #version,.head,time,.clock{font:500 .82rem/1.35 "SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
 #version{color:var(--muted);text-align:right}
 #version b{color:var(--ink);font-weight:600}
@@ -70,16 +85,16 @@ a{color:inherit;text-underline-offset:4px}
 <main>
 <header>
   <div>
-    <h1>2001 Toyota Tacoma</h1>
-    <p class="details">SR5 Double Cab 4×4 &nbsp;·&nbsp; TRD Off-Road</p>
+    <h1>Mortal Ridge XR</h1>
+    <p class="details"><span>An independent Blender study modeled from references of a 2001 Toyota Tacoma, with fictional Mortal Ridge XR badging. <span class="note">Not affiliated with or endorsed by Toyota.</span></span></p>
   </div>
-  <p id="version">Blender model in progress</p>
+  <p id="version">Studio tour</p>
 </header>
 <div class="cinema">
   <div id="film">
-    <video src="media/tour.mp4?v=c4a1194bd995c2a939" poster="media/poster.jpg?v=c4a1194bd995c2a939" aria-label="Studio tour of the 2001 Tacoma" controls playsinline preload="none">
-      <track kind="captions" src="media/tour.vtt?v=c4a1194bd995c2a939" srclang="en" label="English">
-      <a href="media/tour.mp4?v=c4a1194bd995c2a939">Watch the studio tour</a>
+    <video src="media/tour.mp4?v=m01-bef0c1a9" poster="media/poster.jpg?v=m01-bef0c1a9" aria-label="Studio tour of the Mortal Ridge XR" controls playsinline preload="none">
+      <track kind="captions" src="media/tour.vtt?v=m01-bef0c1a9" srclang="en" label="English">
+      <a href="media/tour.mp4?v=m01-bef0c1a9">Watch the studio tour</a>
     </video>
     <button id="cover" type="button" hidden><span class="play">Play film</span></button>
   </div>
@@ -92,11 +107,15 @@ a{color:inherit;text-underline-offset:4px}
   </nav>
 </div>
 <footer>
-  <span>© mortal414 &nbsp;·&nbsp; Independent Blender study</span>
-  <a id="direct" href="media/tour.mp4?v=c4a1194bd995c2a939">Open MP4 ↗</a>
+  <span>Blender modeling and animation by mortal414</span>
+  <span class="links">
+    <a href="media/poster.jpg?v=m01-bef0c1a9">Exterior ↗</a>
+    <a href="media/cabin.jpg?v=m01-bef0c1a9">Cabin ↗</a>
+    <a id="direct" href="media/tour.mp4?v=m01-bef0c1a9">Open MP4 ↗</a>
+  </span>
 </footer>
 </main>
-<script src="film.js?v=c4a1194bd995c2a939"></script>
+<script src="film.js?v=m01-bef0c1a9"></script>
 <script>
 (() => {
   const {revision, duration, chapters = [], youtube = ''} = window.FILM || {}
@@ -125,7 +144,7 @@ a{color:inherit;text-underline-offset:4px}
     if (yt) {
       // Load the external player only after a visitor presses play or selects a chapter.
       const frame = document.createElement('iframe')
-      frame.title = 'Studio tour of the 2001 Tacoma'
+      frame.title = 'Studio tour of the Mortal Ridge XR'
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
       frame.allowFullscreen = true
       frame.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&playsinline=1&start=' + Math.floor(seconds)
