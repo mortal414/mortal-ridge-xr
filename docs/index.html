@@ -1,77 +1,176 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2001 Toyota Tacoma · A Blender study by mortal414</title>
-<meta name="description" content="Turn a silver 2001 Tacoma SR5 Double Cab through 360°, explore the interior and chassis, and watch the studio film. A full-scale Blender reconstruction.">
-<meta property="og:image" content="https://mortal414.github.io/tacoma-blender-showcase/media/d21/three.jpg">
-<meta name="theme-color" content="#f6f5f1">
-<link rel="icon" href="mountain.svg"><link rel="stylesheet" href="style.css?v=d21"><script defer src="show.js?v=d21"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141515">
+<title>2001 Toyota Tacoma · Studio tour</title>
+<meta name="description" content="A tour of a 2001 Toyota Tacoma SR5 Double Cab 4×4 modeled in Blender, from the engine bay to the sliding rear window.">
+<meta property="og:title" content="2001 Toyota Tacoma · Studio tour">
+<meta property="og:image" content="https://mortal414.github.io/tacoma-blender-showcase/media/poster.jpg">
+<meta property="og:image:alt" content="A silver 2001 Toyota Tacoma rendered in Blender">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--page:#141515;--ink:#f6f5ef;--muted:#b4b6b4;--line:#383a39;--accent:#ff996f}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 "Segoe UI","Helvetica Neue",Arial,sans-serif}
+main{max-width:min(120rem,calc(150svh + 20rem));margin:auto;padding:clamp(1.25rem,4svh,4rem) clamp(1rem,3.5vw,5rem)}
+header,.details,footer,.head,.play{display:flex;align-items:center}
+header,footer,.head{justify-content:space-between;gap:1rem}
+header{align-items:flex-end;margin-bottom:clamp(1.2rem,3svh,2rem)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.75rem,3.6vw,3.5rem);line-height:1.08;letter-spacing:-.045em;font-weight:600}
+.details{font-size:clamp(.88rem,1.25vw,1.05rem);color:var(--muted);gap:.75em;margin-top:.55em}
+.details:before{content:"";width:1.85em;height:3px;background:var(--accent)}
+#version,.head,time,.clock{font:500 .82rem/1.35 "SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+#version{color:var(--muted);text-align:right}
+#version b{color:var(--ink);font-weight:600}
+.cinema{display:grid;align-items:start;gap:clamp(1.5rem,2.5vw,3rem)}
+.cinema.indexed{grid-template-columns:minmax(0,1fr) clamp(14rem,18.5vw,20rem)}
+#film{position:relative;width:100%;aspect-ratio:16/9;background:#050505;scroll-margin-block-start:1rem}
+video,iframe,#cover{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+video{object-fit:contain}
+button{touch-action:manipulation;font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#cover{display:flex;align-items:flex-end;padding:clamp(.9rem,2vw,2rem);background:linear-gradient(25deg,#0005,transparent 42%)}
+.play{gap:.8em;font-size:clamp(.9rem,1.1vw,1.1rem);font-weight:600;line-height:1;padding:1em 1.2em;background:#121313f5;border-radius:3px;box-shadow:0 1px 10px #0002}
+.play:before{content:"";border-left:.75em solid var(--accent);border-block:.46em solid transparent}
+#cover:hover .play,#cover:focus-visible .play{background:#050505}
+#cover:hover .play:before{border-left-color:white}
+.head{padding-bottom:1rem;border-bottom:1px solid var(--line)}
+h2{letter-spacing:.14em;text-transform:uppercase;font:inherit;font-weight:600}
+.clock,time,footer{color:var(--muted)}
+#list{display:grid}
+.jump{display:flex;gap:1.1em;align-items:baseline;text-align:left;line-height:1.3;font-size:clamp(.92rem,1.1vw,1.1rem);padding:.9em 0;min-height:2.85rem;border-bottom:1px solid var(--line)}
+.jump time{flex:none}
+.jump:hover,.jump:focus-visible,.jump[aria-current],.jump:hover time,.jump[aria-current] time{color:var(--accent)}
+footer{margin-top:1.25rem;font-size:.825rem;flex-wrap:wrap;gap:.4rem 1rem}
+a{color:inherit;text-underline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:62rem){
+  .cinema.indexed{grid-template-columns:1fr}
+  #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.75rem}
+  .head{padding-bottom:.8rem}
+}
+@media(max-width:40rem){
+  header{align-items:flex-start;flex-direction:column;gap:.65rem}
+  #version{font-size:.78rem}
+  #list{grid-template-columns:minmax(0,1fr)}
+  .jump{font-size:1rem}
+  .play{padding:.85em 1em}
+}
+@media(max-width:50rem) and (orientation:portrait){
+  #film{position:sticky;top:0;z-index:1;box-shadow:0 -.5rem 0 var(--page),0 .5rem 0 var(--page)}
+  .jump{scroll-margin-block-start:calc(56.25vw + 1rem)}
+}
+</style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Sections">
-<a class="sig" href="#top"><img src="mountain.svg" alt="" width="48" height="28">mortal414</a>
-<a href="#views">Gallery</a><a href="#comparison">Films</a><a class="repo" href="https://github.com/mortal414/tacoma-blender-showcase">GitHub ↗</a>
-</nav></header>
-<main id="top">
-<section class="stage" aria-label="360 degree viewer">
-<div class="stage-in wrap">
-<div class="copy"><div class="eyebrow"><b></b>2001 &nbsp;/&nbsp; Toyota</div>
-<h1>Tacoma</h1><p>SR5 Double Cab 4×4<br>TRD Off-Road</p>
-<a class="go" href="#comparison"><span aria-hidden="true">▶</span> Watch D21 <small>01:25</small></a></div>
-<div class="turn">
-<div id="scene" tabindex="0" role="slider" aria-label="360 degree view, drag or use arrow keys" aria-valuemin="0" aria-valuemax="107" aria-valuenow="0">
-<img id="truck" draggable="false" alt="Silver Toyota Tacoma Double Cab on a gray studio floor" src="media/orbit/000.webp?v=d21" width="1440" height="810" fetchpriority="high">
+<main>
+<header>
+  <div>
+    <h1>2001 Toyota Tacoma</h1>
+    <p class="details">SR5 Double Cab 4×4 &nbsp;·&nbsp; TRD Off-Road</p>
+  </div>
+  <p id="version">Blender model in progress</p>
+</header>
+<div class="cinema">
+  <div id="film">
+    <video src="media/tour.mp4" poster="media/poster.jpg" aria-label="Studio tour of the 2001 Tacoma" controls playsinline preload="none">
+      <track kind="captions" src="media/tour.vtt" srclang="en" label="English">
+      <a href="media/tour.mp4">Watch the studio tour</a>
+    </video>
+    <button id="cover" type="button" hidden><span class="play">Play film</span></button>
+  </div>
+  <nav aria-labelledby="label" hidden>
+    <div class="head">
+      <h2 id="label">Chapters</h2>
+      <span class="clock" aria-label="Total running time"></span>
+    </div>
+    <div id="list"></div>
+  </nav>
 </div>
-<div class="tool"><button id="spin" aria-label="Start rotation" title="Rotate">▶</button><button id="prev" aria-label="Previous angle">←</button>
-<div class="hint"><strong id="readout">0°</strong><span>Drag to rotate</span></div>
-<button id="next" aria-label="Next angle">→</button><button title="Reset view" aria-label="Reset angle" id="reset">↺</button></div>
-</div></div>
-</section>
-<div class="facts"><dl class="wrap">
-<div><dt>Finish</dt><dd>Lunar Mist Metallic</dd></div>
-<div><dt>Engine</dt><dd>3.4 L V6</dd></div>
-<div><dt>Gearbox</dt><dd>A340F automatic</dd></div>
-<div><dt>Wheelbase</dt><dd>3,095 mm</dd></div>
-<div><dt>Model</dt><dd>Blender · D21</dd></div></dl></div>
-<section id="views" class="group wrap">
-<div class="eyebrow"><b></b>01 &nbsp;/&nbsp; Still frames</div>
-<div class="title"><h2>Walkaround</h2>
-<div id="tags" aria-label="Filter views" role="group"></div></div>
-<div id="grid"></div>
-<noscript><img src="media/d21/openAll.jpg" alt="Doors open"><img src="media/d21/driver.jpg" alt="Driver's view"><img src="media/d21/underall.jpg" alt="Underside"></noscript>
-</section>
-<section id="comparison"><div class="group wrap"><div class="eyebrow"><b></b>02 &nbsp;/&nbsp; Working model &nbsp;·&nbsp; D21</div>
-<div class="title"><h2>D20 to D21</h2><a href="media/d21/changes.mp4" download="Tacoma-D20-to-D21.mp4">Download MP4 &nbsp;↓</a></div>
-<div class="cinema">
-<video controls playsinline preload="none" poster="media/d21/steerHub.webp" aria-label="21 matched detail comparisons between the D20 and D21 models" src="media/d21/changes.mp4"><track kind="chapters" src="media/d21/chapters.vtt" srclang="en" label="Comparison chapters"></video>
-<div class="chapters"><div class="eyebrow">Details &nbsp;/&nbsp; 1000p · Silent</div>
-<button data-t="0">00:00 <span>Visor and roof console</span></button>
-<button data-t="12">00:12 <span>Wheel and seat trim</span></button>
-<button data-t="20">00:20 <span>Storage</span></button>
-<button data-t="32">00:32 <span>Tires and brakes</span></button>
-<button data-t="48">00:48 <span>Fuel door and bed</span></button>
-<button data-t="68">01:08 <span>Tailgate</span></button>
-<button data-t="76">01:16 <span>Glass and visor</span></button>
-</div></div></div></section>
-<section id="film"><div class="group wrap"><div class="eyebrow"><b></b>03 &nbsp;/&nbsp; Earlier film &nbsp;·&nbsp; D20</div>
-<div class="title"><h2>Studio tour</h2><a href="media/studio.mp4?v=d20" download="Tacoma-D20.mp4">Download MP4 &nbsp;↓</a></div>
-<div class="cinema">
-<video controls playsinline preload="none" poster="media/d20/road.webp" aria-label="Silent studio tour of the Tacoma from the exterior to the cabin and underside" src="media/studio.mp4?v=d20"><track kind="chapters" src="media/d20/chapters.vtt" srclang="en" label="Tour chapters"></video>
-<div class="chapters"><div class="eyebrow">Chapters &nbsp;/&nbsp; 1080p · Silent</div>
-<button data-t="0">00:00 <span>Exterior</span></button>
-<button data-t="13.542">00:14 <span>Four doors</span></button>
-<button data-t="23.542">00:24 <span>Driver &amp; controls</span></button>
-<button data-t="43.834">00:44 <span>Second row</span></button>
-<button data-t="54.042">00:54 <span>Tailgate &amp; bed</span></button>
-<button data-t="69.834">01:10 <span>Chassis &amp; suspension</span></button>
-<button data-t="80.167">01:20 <span>Passenger side</span></button>
-</div></div></div></section>
-<section class="group wrap end"><div><div class="eyebrow"><b></b>04 &nbsp;/&nbsp; Model notes</div><h2>At full scale</h2></div>
-<div><p>This independent Blender study follows the US-market 2001 Double Cab. The short bed, gray cloth seats and separate transfer lever belong to one particular configuration.</p>
-<p>The model uses factory dimensions for its overall proportions. Photographs guided the surfaces, finishes and small hardware. The four doors, tailgate and armrest are articulated.</p>
-<p>The turntable and gallery show D21, the current working model. The comparison follows 21 changes, from the fine flutes on the map lights to the pressed steel inside the bed. The earlier studio tour follows D20 around the truck.</p></div>
-</section></main>
-<footer class="wrap"><span>© mortal414 · Independent vehicle study</span><a href="#top">Back to top ↑</a></footer>
-<dialog id="zoom"><div><button id="close" aria-label="Close">×</button><img alt="" id="large"><div class="legend"><button id="back" aria-label="Previous still">←</button><div><span id="index"></span> &nbsp; <span id="caption"></span></div><button id="ahead" aria-label="Next still">→</button></div></div></dialog>
-</body></html>
+<footer>
+  <span>© mortal414 &nbsp;·&nbsp; Independent Blender study</span>
+  <a id="direct" href="media/tour.mp4">Open MP4 ↗</a>
+</footer>
+</main>
+<script src="film.js"></script>
+<script>
+(() => {
+  const {revision, duration, chapters = [], youtube = ''} = window.FILM || {}
+  const $ = selector => document.querySelector(selector)
+  const player = $('video'), cover = $('#cover'), film = $('#film')
+  const yt = /^[A-Za-z0-9_-]{11}$/.test(youtube) ? youtube : ''
+  const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0')
+  if (revision) {
+    const tag = document.createElement('b')
+    tag.textContent = revision
+    $('#version').append('  ·  ', tag)
+  }
+  if (yt) {
+    $('#direct').href = 'https://youtu.be/' + yt
+    $('#direct').textContent = 'Watch on YouTube ↗'
+  }
+  if (duration > 0) $('.clock').textContent = clock(Math.round(duration))
+
+  player.controls = false
+  cover.hidden = false
+  function play(seconds) {
+    const rect = film.getBoundingClientRect()
+    if (rect.top < -1 || rect.bottom > innerHeight) film.scrollIntoView({block: 'start'})
+    const focusPlayer = document.activeElement === cover
+    cover.hidden = true
+    if (yt) {
+      // Load the external player only after a visitor presses play or selects a chapter.
+      const frame = document.createElement('iframe')
+      frame.title = 'Studio tour of the 2001 Tacoma'
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      frame.allowFullscreen = true
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&playsinline=1&start=' + Math.floor(seconds)
+      film.replaceChildren(frame)
+      if (focusPlayer) frame.focus({preventScroll:true})
+      return
+    }
+    player.controls = true
+    if (focusPlayer) player.focus({preventScroll:true})
+    const seek = () => { player.currentTime = seconds }
+    if (player.readyState > 0) seek()
+    else player.onloadedmetadata = seek
+    player.play().catch(() => { player.controls = true })
+  }
+  cover.addEventListener('click', () => play(0))
+
+  if (!chapters.length) return
+  $('.cinema').classList.add('indexed')
+  $('nav').hidden = false
+  const buttons = chapters.map(({title,time}) => {
+    const jump = document.createElement('button'), stamp = document.createElement('time')
+    jump.type = 'button'
+    jump.className = 'jump'
+    stamp.dateTime = 'PT' + time + 'S'
+    stamp.textContent = clock(time)
+    jump.append(stamp, document.createTextNode(title))
+    jump.addEventListener('click', () => play(time))
+    $('#list').appendChild(jump)
+    return jump
+  })
+  if (!yt) {
+    let current = -1
+    function update() {
+      let next = -1
+      chapters.forEach(({time}, i) => { if (player.currentTime >= time) next = i })
+      if (next === current) return
+      if (current >= 0) buttons[current].removeAttribute('aria-current')
+      if (next >= 0) buttons[next].setAttribute('aria-current', 'time')
+      current = next
+    }
+    player.addEventListener('timeupdate', update)
+    player.addEventListener('seeked', update)
+    player.addEventListener('playing', update)
+  }
+})()
+</script>
+</body>
+</html>
